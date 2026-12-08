@@ -38,7 +38,7 @@ server {
     location ~ ^/static/version {
       rewrite ^/static/(version\d*/)?(.*)$ /static/$2 last;
     }
-    location ~* \.(ico|jpg|jpeg|png|gif|svg|js|css|swf|eot|ttf|otf|woff|woff2|html|json)$ {
+    location ~* \.(ico|jpg|jpeg|avif|png|gif|svg|js|css|swf|eot|ttf|otf|woff|woff2|html|json)$ {
       add_header Access-Control-Allow-Origin "*";
       expires max;
       access_log off;
@@ -65,7 +65,7 @@ server {
     fastcgi_param PHP_VALUE "{{php_settings}}";
   }
 
-  location ~* ^.+\.(css|js|jpg|jpeg|gif|png|ico|gz|svg|svgz|ttf|otf|woff|woff2|eot|mp4|ogg|ogv|webm|webp|zip|swf)$ {
+  location ~* ^.+\.(css|js|jpg|jpeg|gif|png|ico|gz|svg|svgz|ttf|otf|woff|woff2|eot|mp4|ogg|ogv|webm|webp|avif|zip|swf)$ {
     add_header Access-Control-Allow-Origin "*";
     expires max;
     access_log off;
